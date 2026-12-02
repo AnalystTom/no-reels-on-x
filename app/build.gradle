@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+}
+
+android {
+    namespace 'dev.singleswipe'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'dev.singleswipe'
+        minSdk 26
+        targetSdk 36
+        versionCode 4
+        versionName '0.2.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def ruleTestClasses = layout.buildDirectory.dir('rule-tests')
+def compileSwipeRules = tasks.register('compileSwipeRules', JavaCompile) {
+    source 'src/main/java/dev/singleswipe/SwipeRules.java', '../tests/SwipeRulesTest.java'
+    classpath = files()
+    destinationDirectory = ruleTestClasses
+    options.release = 17
+}
+
+tasks.register('checkSwipeRules', JavaExec) {
+    dependsOn compileSwipeRules
+    classpath = files(ruleTestClasses)
+    mainClass = 'dev.singleswipe.SwipeRulesTest'
+}
+
+tasks.named('check') {
+    dependsOn 'checkSwipeRules'
+}

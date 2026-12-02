@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">X Swipe Blocker</string>
+    <string name="service_summary">Blocks vertical swipes in the full-screen X video player</string>
+    <string name="service_description">Identifies the official X video player, intercepts vertical swipes, and passes taps and horizontal scrubs through to X. The app processes gestures on your device and has no internet permission.</string>
+    <string name="protection_on">Accessibility service enabled</string>
+    <string name="protection_off">Accessibility service disabled</string>
+    <string name="settings_button">Open Accessibility settings</string>
+    <string name="enable_instructions">In Accessibility settings, open X Swipe Blocker and enable it. Then open a full-screen video in the official X app.</string>
+    <string name="start_check">Start 45-second check</string>
+    <string name="check_instructions">Open a fullscreen video in X and swipe up once. Then return here and tap Show check results. The check stays on your phone until you copy it and only records X screen identifiers and gesture counts.</string>
+    <string name="show_check">Show check results</string>
+    <string name="copy_check">Copy results</string>
+</resources>
